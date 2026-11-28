@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IstanbulUlasim web sitesinin geliştirilmesi için hata bildirimi veya yeni özellik önerisi gönderin.">
+  <title>Geri Bildirim | IstanbulUlasim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Üst Bilgi ve Navigasyon -->
+  <header class="site-header">
+    <div class="container header-ic">
+      <a href="index.html" class="logo">
+        <span class="logo-ikon" aria-hidden="true">◈</span> IstanbulUlasim
+      </a>
+
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana gezinme">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hatlar.html">Hatlar <span id="menu-sayac" class="rozet" aria-label="Sık kullanılan hat sayısı">0</span></a></li>
+          <li><a href="iletisim.html" class="aktif">Geri Bildirim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-aksiyonlar">
+        <button type="button" id="tema-btn" class="ikon-btn" aria-label="Karanlık modu değiştir" title="Tema Değiştir">
+          🌙
+        </button>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container sayfa-ic">
+    <section class="sayfa-baslik">
+      <h1>Site Geri Bildirimi</h1>
+      <p>IstanbulUlasim web sitesini geliştirmemize yardımcı ol! Hatalı veya eksik hat verisi, harita/tasarım sorunu ya da eklenmesini istediğin yeni özellikleri buradan iletebilirsin.</p>
+    </section>
+
+    <div class="iletisim-duzen">
+      <!-- Form Alanı -->
+      <section class="form-kart">
+        <form id="bildirim-formu" novalidate>
+          <div class="form-grup">
+            <label for="ad-soyad">Ad Soyad *</label>
+            <input type="text" id="ad-soyad" name="adSoyad" placeholder="Örn: Zeynep Kaya">
+            <span class="hata-mesaji" id="hata-ad"></span>
+          </div>
+
+          <div class="form-grup">
+            <label for="eposta">E-posta Adresi *</label>
+            <input type="email" id="eposta" name="eposta" placeholder="ornek@eposta.com">
+            <span class="hata-mesaji" id="hata-eposta"></span>
+          </div>
+
+          <div class="form-satir">
+            <div class="form-grup">
+              <label for="konu-baslik">İlgili Sayfa / Konu *</label>
+              <input type="text" id="konu-baslik" name="konuBaslik" placeholder="Örn: Harita, M4 durakları, Karanlık mod">
+              <span class="hata-mesaji" id="hata-konu"></span>
+            </div>
+
+            <div class="form-grup">
+              <label for="bildirim-turu">Geri Bildirim Türü *</label>
+              <select id="bildirim-turu" name="bildirimTuru">
+                <option value="">Seçiniz</option>
+                <option value="Hatalı / Eksik Veri">Hatalı / Eksik Veri</option>
+                <option value="Harita / Güzergâh Sorunu">Harita / Güzergâh Sorunu</option>
+                <option value="Yeni Özellik Önerisi">Yeni Özellik Önerisi</option>
+                <option value="Tasarım / Mobil Kullanım">Tasarım / Mobil Kullanım</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+              <span class="hata-mesaji" id="hata-tur"></span>
+            </div>
+          </div>
+
+          <div class="form-grup">
+            <label for="aciklama">Mesajın / Önerin *</label>
+            <textarea id="aciklama" name="aciklama" rows="4" placeholder="Sitede karşılaştığın sorunu veya eklenmesini istediğin özelliği kısaca yaz (en az 15 karakter)..."></textarea>
+            <span class="hata-mesaji" id="hata-aciklama"></span>
+          </div>
+
+          <button type="submit" class="btn btn-birincil btn-tam">Geri Bildirimi Gönder</button>
+          <div id="form-sonuc" class="form-sonuc" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Gönderilen Bildirimler -->
+      <aside class="bildirimler-panel">
+        <h2>Gönderdiğin Geri Bildirimler</h2>
+        <p class="panel-aciklama">Sitenin geliştirilmesi için ilettiğin notlar bu tarayıcıda saklanır.</p>
+        <ul id="bildirim-listesi" class="bildirim-listesi">
+          <!-- JS tarafından doldurulacak -->
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-ic">
+      <div>
+        <p class="footer-logo">◈ IstanbulUlasim</p>
+        <p class="footer-aciklama">MBLP213 Web Programlama Dersi Dönem Sonu Projesi.</p>
+      </div>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <ul class="footer-linkler">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hatlar.html">Hatlar</a></li>
+          <li><a href="iletisim.html">Geri Bildirim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/hat-verileri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

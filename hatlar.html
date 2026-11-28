@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İstanbul metro, metrobüs, Marmaray, tramvay ve vapur hatlarını arayın ve filtreleyin.">
+  <title>Hatlar | IstanbulUlasim</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Üst Bilgi ve Navigasyon -->
+  <header class="site-header">
+    <div class="container header-ic">
+      <a href="index.html" class="logo">
+        <span class="logo-ikon" aria-hidden="true">◈</span> IstanbulUlasim
+      </a>
+
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana gezinme">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hatlar.html" class="aktif">Hatlar <span id="menu-sayac" class="rozet" aria-label="Sık kullanılan hat sayısı">0</span></a></li>
+          <li><a href="iletisim.html">Geri Bildirim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-aksiyonlar">
+        <button type="button" id="tema-btn" class="ikon-btn" aria-label="Karanlık modu değiştir" title="Tema Değiştir">
+          🌙
+        </button>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container sayfa-ic">
+    <section class="sayfa-baslik">
+      <h1>İstanbul Toplu Taşıma Hatları</h1>
+      <p>Hat kodu, semt veya durak adına göre arama yapabilir, ulaşım türü ve yakaya göre filtreleyebilirsin.</p>
+    </section>
+
+    <!-- Filtre ve Arama Çubuğu -->
+    <section class="filtre-paneli" aria-label="Hat filtreleme">
+      <div class="filtre-grup">
+        <label for="arama-kutusu">Hat veya Semt Ara</label>
+        <input type="text" id="arama-kutusu" placeholder="Örn: M2, Kadıköy, Beylikdüzü...">
+      </div>
+
+      <div class="filtre-grup">
+        <label for="tur-secim">Ulaşım Türü</label>
+        <select id="tur-secim">
+          <option value="Tümü">Tüm Türler</option>
+          <option value="Metro">Metro (M1–M11)</option>
+          <option value="Banliyö">Banliyö (B1–B2)</option>
+          <option value="Tramvay">Tramvay (T1–T6)</option>
+          <option value="Füniküler">Füniküler (F1–F4)</option>
+          <option value="Teleferik">Teleferik (TF1–TF2)</option>
+          <option value="Metrobüs">Metrobüs</option>
+          <option value="Vapur">Vapur</option>
+        </select>
+      </div>
+
+      <div class="filtre-grup">
+        <label for="yaka-secim">Yaka</label>
+        <select id="yaka-secim">
+          <option value="Tümü">Tüm Yakalar</option>
+          <option value="Avrupa">Avrupa Yakası</option>
+          <option value="Anadolu">Anadolu Yakası</option>
+          <option value="İki Yaka">İki Yaka Arası</option>
+        </select>
+      </div>
+
+      <button type="button" id="filtre-sifirla" class="btn btn-ikincil">Sıfırla</button>
+    </section>
+
+    <!-- Etkileşimli İstanbul Ulaşım Haritası -->
+    <section class="harita-bolumu" aria-label="İstanbul ulaşım güzergâh haritası">
+      <div class="harita-ust">
+        <div>
+          <h2>Etkileşimli Güzergâh Haritası</h2>
+          <p class="panel-aciklama">Filtrelenen tüm hatlar haritada gerçek durak koordinatlarıyla çizilir. Duraklara tıklayarak bilgi alabilirsin.</p>
+        </div>
+        <button type="button" id="harita-tumunu-goster" class="btn btn-ikincil">Tüm Hatları Göster</button>
+      </div>
+      <div id="ulasim-harita" class="ulasim-harita" role="region" aria-label="İstanbul toplu taşıma haritası"></div>
+      <div id="harita-lejant" class="harita-lejant" aria-label="Hat renk açıklamaları"></div>
+    </section>
+
+    <!-- Hatlar ve Sık Kullanılanlar Düzeni -->
+    <div class="hatlar-duzen">
+      <section aria-label="Hat kartları">
+        <p id="sonuc-bilgi" class="sonuc-bilgi" aria-live="polite"></p>
+        <div id="tum-hatlar-liste" class="hat-grid">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+      </section>
+
+      <!-- Sık Kullanılanlarım (localStorage ile kalıcı) -->
+      <aside class="favori-panel" aria-label="Sık kullandığım hatlar">
+        <div class="panel-baslik">
+          <h2>Sık Kullanılanlarım</h2>
+          <button type="button" id="liste-temizle" class="btn-metin">Temizle</button>
+        </div>
+        <p class="panel-aciklama">Eklediğin hatlar tarayıcında otomatik olarak saklanır.</p>
+        <ul id="favori-listesi-ul" class="favori-listesi-ul">
+          <!-- JS tarafından doldurulacak -->
+        </ul>
+        <div class="favori-ozet">
+          <span>Toplam Tahmini Süre:</span>
+          <strong id="toplam-sure">0 dk</strong>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-ic">
+      <div>
+        <p class="footer-logo">◈ IstanbulUlasim</p>
+        <p class="footer-aciklama">MBLP213 Web Programlama Dersi Dönem Sonu Projesi.</p>
+      </div>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <ul class="footer-linkler">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hatlar.html">Hatlar</a></li>
+          <li><a href="iletisim.html">Geri Bildirim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/hat-verileri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

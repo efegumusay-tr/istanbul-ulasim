@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IstanbulUlasim - İstanbul'daki metro, metrobüs, Marmaray, tramvay ve vapur hatlarını keşfedin, sık kullandığınız hatları kaydedin.">
+  <title>IstanbulUlasim | İstanbul Toplu Taşıma Rehberi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Üst Bilgi ve Navigasyon -->
+  <header class="site-header">
+    <div class="container header-ic">
+      <a href="index.html" class="logo">
+        <span class="logo-ikon" aria-hidden="true">◈</span> IstanbulUlasim
+      </a>
+
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana gezinme">
+        <ul>
+          <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+          <li><a href="hatlar.html">Hatlar <span id="menu-sayac" class="rozet" aria-label="Sık kullanılan hat sayısı">0</span></a></li>
+          <li><a href="iletisim.html">Geri Bildirim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-aksiyonlar">
+        <button type="button" id="tema-btn" class="ikon-btn" aria-label="Karanlık modu değiştir" title="Tema Değiştir">
+          🌙
+        </button>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main>
+    <!-- Hero Bölümü -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-metin">
+          <span class="etiket">İstanbul Toplu Taşıma Rehberi</span>
+          <h1>İstanbul'da Ulaşımını Hızlı ve Kolay Planla</h1>
+          <p>
+            Metro, metrobüs, Marmaray, tramvay ve vapur hatlarını ulaşım türüne ve yakaya göre filtrele.
+            Her gün kullandığın hatları <strong>Sık Kullanılanlarım</strong> listene ekle, toplam yolculuk süreni anında gör.
+          </p>
+          <div class="hero-butonlar">
+            <a href="hatlar.html" class="btn btn-birincil">Hatları İncele</a>
+            <a href="iletisim.html" class="btn btn-ikincil">Geri Bildirim Gönder</a>
+          </div>
+        </div>
+        <div class="hero-gorsel">
+          <img src="images/hero-ulasim.jpg" alt="Gün batımında İstanbul Boğazı'nda ilerleyen vapur ve şehir silueti">
+        </div>
+      </div>
+    </section>
+
+    <!-- Canlı İstanbul Hava Durumu ve Ulaşım Tavsiyesi (Open-Meteo fetch API) -->
+    <section class="hava-bolumu" aria-label="İstanbul anlık hava durumu">
+      <div class="container">
+        <div class="hava-kart" id="hava-kart">
+          <div class="hava-sol">
+            <span class="hava-ikon" id="hava-ikon" aria-hidden="true">🌤️</span>
+            <div>
+              <h2 class="hava-baslik">İstanbul Anlık Hava &amp; Ulaşım Durumu</h2>
+              <p id="hava-durum" class="hava-durum" aria-live="polite">Hava durumu yükleniyor...</p>
+            </div>
+          </div>
+          <div class="hava-sag">
+            <div class="hava-degerler" id="hava-degerler"></div>
+            <button type="button" id="hava-yenile" class="btn btn-ikincil">Yenile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Özellik Özeti -->
+    <section class="ozellikler">
+      <div class="container">
+        <div class="bolum-baslik">
+          <h2>Neden IstanbulUlasim?</h2>
+          <p>Üniversiteye, işe veya şehrin diğer yakasına giderken ihtiyacın olan temel hat bilgileri tek ekranda.</p>
+        </div>
+        <div class="ozellik-grid">
+          <article class="ozellik-kart">
+            <h3>Türe ve Yakaya Göre Filtre</h3>
+            <p>Avrupa, Anadolu veya iki yaka arası çalışan metro, metrobüs, Marmaray ve vapur hatlarını saniyeler içinde bul.</p>
+          </article>
+          <article class="ozellik-kart">
+            <h3>Sık Kullanılan Hatlarım</h3>
+            <p>Günlük kullandığın hatları tarayıcında sakla; sayfayı yenilesen bile listen ve toplam tahmini süren kaybolmaz.</p>
+          </article>
+          <article class="ozellik-kart">
+            <h3>Site Geliştirme Önerileri</h3>
+            <p>Eksik durak verisi, harita düzeltmesi veya yeni özellik fikirlerini geri bildirim formu üzerinden kolayca ilet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkan Hatlar (JavaScript ile doldurulur) -->
+    <section class="one-cikanlar">
+      <div class="container">
+        <div class="bolum-ust">
+          <div>
+            <h2>En Çok Kullanılan Hatlar</h2>
+            <p>İstanbul'da günlük yolcu trafiğinin bel kemiğini oluşturan ana güzergâhlar.</p>
+          </div>
+          <a href="hatlar.html" class="link-devam">Tüm hatları gör →</a>
+        </div>
+
+        <div id="one-cikan-liste" class="hat-grid">
+          <!-- JS tarafından doldurulacak -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container footer-ic">
+      <div>
+        <p class="footer-logo">◈ IstanbulUlasim</p>
+        <p class="footer-aciklama">MBLP213 Web Programlama Dersi Dönem Sonu Projesi.</p>
+      </div>
+      <nav aria-label="Alt bilgi bağlantıları">
+        <ul class="footer-linkler">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="hatlar.html">Hatlar</a></li>
+          <li><a href="iletisim.html">Geri Bildirim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/hat-verileri.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
