@@ -15,7 +15,7 @@ IstanbulUlasim, İstanbul'da metro, metrobüs, Marmaray, tramvay, füniküler, t
 - **3 Semantik HTML5 Sayfası:** Ana Sayfa (`index.html`), Hatlar (`hatlar.html`) ve Geri Bildirim (`iletisim.html`).
 - **Mobil Uyumlu (Responsive) Tasarım:** Flexbox ve CSS Grid ile masaüstü, tablet ve telefonda taşmasız görünüm, mobil açılır menü.
 - **Canlı Arama ve Filtreleme:** `input` ve `change` olaylarıyla hat kodu, semt veya durak adına göre arama, ulaşım türü ve yaka filtresi.
-- **Etkileşimli Güzergâh Haritası:** Leaflet.js ve OpenStreetMap verileriyle İBB Ağ Haritası'ndaki 27 hattın (M1A–M11 metroları, B1–B2 banliyöleri, T1–T6 tramvayları, F1–F4 fünikülerleri, TF1–TF2 teleferikleri, 34G Metrobüs ve Boğaz Vapuru) gerçek ray/yol çizgileri ve tüm durakları haritada gösterilir; tek hat seçimi ve kategori filtreleri haritayı anlık günceller.
+- **Etkileşimli Güzergâh Haritası:** Leaflet.js ve OpenStreetMap verileriyle İBB Ağ Haritası'ndaki 39 hattın (M1A–M11 metroları, B1–B2 banliyöleri, T1–T6 tramvayları, F1–F4 fünikülerleri, TF1–TF2 teleferikleri, 34–34Z tüm metrobüs hatları ve 7 ana Şehir Hatları vapur hattı) gerçek ray/yol/deniz çizgileri ve tüm durakları haritada gösterilir; tek hat seçimi ve kategori filtreleri haritayı anlık günceller.
 - **Sık Kullanılanlarım & `localStorage`:** Seçilen hatlar ve toplam tahmini süre tarayıcıda saklanır; sayfa yenilense de kaybolmaz.
 - **Karanlık / Aydınlık Mod:** Tema tercihi `localStorage` ile hatırlanır.
 - **Canlı Hava Durumu (`fetch` API):** Ana sayfada Open-Meteo açık API'sinden İstanbul'un anlık sıcaklığı, rüzgâr hızı ve buna bağlı vapur/ulaşım tavsiyesi çekilir; bağlantı hatasında kullanıcıya mesaj gösterilir.
@@ -42,11 +42,11 @@ istanbul-ulasim/
 │   └── app.js
 └── images/
     ├── hero-ulasim.jpg
-    ├── m2-metro.jpg
-    ├── metrobus.jpg
-    ├── marmaray.jpg
-    ├── t1-tramvay.jpg
-    └── vapur.jpg
+    ├── ekran-anasayfa-masaustu.png
+    ├── ekran-anasayfa-mobil.png
+    ├── ekran-hatlar-masaustu.png
+    ├── ekran-iletisim-mobil.png
+    └── hatlar/              # 27 hattın her biri için gerçek araç fotoğrafları (İETT resmi sitesi & Wikimedia Commons)
 ```
 
 ## Ekran Görüntüleri

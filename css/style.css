@@ -35,11 +35,16 @@
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
 }
 
-/* Koyu modda harita karolarını koyulaştır (hat çizgileri ve durak renkleri canlı kalır) */
-[data-theme="dark"] .leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(95%);
+/* Sade monokrom harita zemini (sadece ulaşım hatları renkli görünür, API key gerekmez) */
+.leaflet-tile-pane {
+  filter: grayscale(100%) brightness(105%) contrast(88%);
 }
 
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: grayscale(100%) invert(100%) brightness(92%) contrast(92%);
+}
+
+/* Koyu modda harita bilgi baloncuklarını koyulaştır */
 [data-theme="dark"] .leaflet-popup-content-wrapper,
 [data-theme="dark"] .leaflet-popup-tip {
   background-color: var(--surface);
@@ -403,8 +408,37 @@ a {
 
 .hat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1.15rem;
+}
+
+.kategori-bolumleri {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hat-kategori-baslik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.hat-kategori-baslik h3 {
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.kategori-sayac {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-alt);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
 }
 
 .hat-kart {
@@ -415,57 +449,82 @@ a {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.hat-kart:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.hat-gorsel-kutu {
+  position: relative;
 }
 
 .hat-kart img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
+.hat-gorsel-etiket {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.hat-yaka-etiket {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background-color: rgba(15, 23, 34, 0.78);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+}
+
 .hat-icerik {
-  padding: 1.2rem;
+  padding: 0.95rem 1rem 1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 0.6rem;
-}
-
-.hat-etiketler {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.8rem;
-  font-weight: 700;
+  gap: 0.5rem;
 }
 
 .kod-etiket {
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 6px;
   background-color: var(--primary);
   color: #ffffff;
 }
 
-.yaka-etiket {
-  color: var(--text-muted);
-}
-
 .hat-icerik h3 {
-  font-size: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.3;
 }
 
-.hat-icerik p {
-  font-size: 0.9rem;
+.hat-aciklama {
+  font-size: 0.84rem;
   color: var(--text-muted);
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .hat-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding-top: 0.5rem;
+  color: var(--text-muted);
+  padding-top: 0.4rem;
   border-top: 1px solid var(--border);
 }
 
@@ -476,6 +535,11 @@ a {
 
 .btn-eklendi:hover {
   opacity: 0.92;
+}
+
+.btn-kompakt {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.83rem;
 }
 
 .guzergah-ozet {
@@ -529,9 +593,14 @@ a {
 }
 
 .kart-butonlar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.kart-butonlar.iki-buton {
+  grid-template-columns: 1fr 1fr;
 }
 
 /* Etkileşimli Harita Bölümü */
@@ -650,44 +719,6 @@ a {
   flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
-  .harita-bolumu {
-    padding: 0.9rem;
-  }
-
-  .harita-ust {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .ulasim-harita {
-    height: 300px;
-  }
-
-  .lejant-grup {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-  }
-
-  .lejant-butonlar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.4rem;
-  }
-
-  .lejant-oge {
-    justify-content: center;
-    padding: 0.35rem 0.4rem;
-    font-size: 0.78rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .lejant-butonlar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* Hatlar Sayfası */
 .sayfa-ic {
   padding: 2.5rem 1.25rem 3.5rem;
@@ -765,6 +796,13 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem;
+}
+
+@media (min-width: 901px) {
+  .favori-panel {
+    position: sticky;
+    top: 88px;
+  }
 }
 
 .panel-baslik {
@@ -913,10 +951,7 @@ textarea {
 @media (max-width: 900px) {
   .hero-grid,
   .hatlar-duzen,
-  .iletisim-duzen {
-    grid-template-columns: 1fr;
-  }
-
+  .iletisim-duzen,
   .ozellik-grid {
     grid-template-columns: 1fr;
   }
@@ -963,5 +998,41 @@ textarea {
 
   .form-satir {
     grid-template-columns: 1fr;
+  }
+
+  .harita-bolumu {
+    padding: 0.9rem;
+  }
+
+  .harita-ust {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ulasim-harita {
+    height: 300px;
+  }
+
+  .lejant-grup {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .lejant-butonlar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .lejant-oge {
+    justify-content: center;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .lejant-butonlar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
