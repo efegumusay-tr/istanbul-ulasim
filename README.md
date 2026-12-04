@@ -46,7 +46,7 @@ istanbul-ulasim/
     ├── ekran-anasayfa-mobil.png
     ├── ekran-hatlar-masaustu.png
     ├── ekran-iletisim-mobil.png
-    └── hatlar/              # 27 hattın her biri için gerçek araç fotoğrafları (İETT resmi sitesi & Wikimedia Commons)
+    └── hatlar/              # 39 hattın gerçek araç fotoğrafları (İETT resmi sitesi & Wikimedia Commons)
 ```
 
 ## Ekran Görüntüleri
