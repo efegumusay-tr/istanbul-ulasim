@@ -1,6 +1,6 @@
 # IstanbulUlasim — İstanbul Toplu Taşıma Rehberi
 
-**MBLP213 Web Programlama** dersi dönem sonu final projesi kapsamında hazırlanmış, çok sayfalı ve mobil uyumlu web sitesidir.
+**Web Programlama** dersi dönem sonu final projesi kapsamında hazırlanmış, çok sayfalı ve mobil uyumlu web sitesidir.
 
 ## Canlı Site
 
